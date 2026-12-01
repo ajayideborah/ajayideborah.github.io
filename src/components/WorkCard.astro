@@ -1,0 +1,42 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  entry: CollectionEntry<'work'>;
+}
+const { entry } = Astro.props;
+const { title, client, summary, metrics, stack } = entry.data;
+---
+
+<article class="card work-card">
+  <p class="client">{client}</p>
+  <h3><a href={`/work/${entry.id}`}>{title}</a></h3>
+  <p class="summary">{summary}</p>
+  {metrics.length > 0 && (
+    <dl class="metric">
+      <dt>{metrics[0].label}</dt>
+      <dd>{metrics[0].value}</dd>
+    </dl>
+  )}
+  <ul class="chips" aria-label="Tools">
+    {stack.slice(0, 4).map((s) => <li>{s}</li>)}
+  </ul>
+</article>
+
+<style>
+  .work-card {
+    position: relative; padding: 1.6rem; display: flex; flex-direction: column; gap: 0.2rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .work-card:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgb(60 35 20 / 0.06), 0 18px 36px -16px rgb(60 35 20 / 0.28); }
+  @media (prefers-reduced-motion: reduce) { .work-card, .work-card:hover { transition: none; transform: none; } }
+  .client { font-size: 0.85rem; font-weight: 600; color: var(--sage); margin: 0 0 0.4rem; }
+  h3 { font-size: 1.35rem; margin-bottom: 0.6rem; }
+  h3 a { color: var(--ink); text-decoration: none; }
+  h3 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  h3 a:hover { color: var(--accent-ink); }
+  .summary { color: var(--ink-2); font-size: 0.98rem; flex: 1; }
+  .metric { display: flex; flex-direction: column-reverse; margin: 0.4rem 0 1.1rem; }
+  .metric dd { margin: 0; font: 600 2rem/1.1 var(--serif); color: var(--accent); }
+  .metric dt { font-size: 0.88rem; color: var(--ink-3); }
+</style>

@@ -1,0 +1,49 @@
+---
+title: Cutting manual regression by 90% on a banking platform
+client: High-volume fintech banking platform · Quales Consulting
+role: QA Engineer
+period: 2021 – 2024
+order: 2
+summary: A Playwright automation strategy for card-less banking, covering transactions, onboarding, reversals, settlements and reconciliation, backed by SQL integrity checks.
+stack: [Playwright, JavaScript, Postman, Newman, SQL, CI/CD]
+metrics:
+  - { value: '90%+', label: 'reduction in manual regression effort' }
+  - { value: '3', label: 'banking modules under automated API validation' }
+---
+
+## The context
+
+A high-volume fintech banking platform handled card-less transactions, agency banking, ATM switching and merchant POS, with money moving between institutions all day. Most regression testing was done by hand, and the effort grew with every release.
+
+## The strategy
+
+I designed and built a **Playwright (JavaScript) automation strategy** that covered the platform's money journeys end to end:
+
+- **Transactions**: the core card-less flows
+- **Onboarding**: getting customers and agents set up correctly
+- **Reversals**: undoing money movement safely
+- **Settlements and reconciliation**: making sure the books close
+
+Covering the whole life of a transaction, not just its happy-path initiation, is what made the suite trustworthy enough to replace manual regression.
+
+## API validation across modules
+
+Alongside UI automation, I built a **Postman automation suite** covering three modules:
+
+- Agency Banking
+- ATM Switching
+- Merchant POS
+
+The suite ran in CI/CD and **checked data integrity before every release**.
+
+## Catching what the UI hides
+
+On interbank transactions, I paired regression and end-to-end testing with **SQL database checks**. Several defects that would have reached production only showed up as data inconsistencies: the UI looked fine, the records didn't agree. Checking the database is what cut critical production defects on interbank flows.
+
+{/* TODO (Deborah): rough suite size, run time, or an example inconsistency the SQL checks caught. */}
+
+## Results
+
+- **90%+** reduction in manual regression effort
+- Automated API validation across **Agency Banking, ATM Switching and Merchant POS**
+- Fewer critical production defects on interbank transactions

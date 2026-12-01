@@ -1,0 +1,72 @@
+---
+title: Shipping a digital wallet with zero critical defects
+client: Payments network · via Quales Consulting
+role: QA Automation Engineer
+period: Dec 2024 – Oct 2026
+order: 1
+summary: End-to-end quality for a wallet and card/card-less payment flows, verified in the database, the service logs and the cluster, not just on screen.
+stack: [Rest Assured, Playwright, JMeter, Kubernetes, kubectl, Helm, SQL, Bitbucket Pipelines, ESLint]
+metrics:
+  - { value: '0', label: 'critical post-release defects on the wallet launch' }
+  - { value: '~60%', label: 'increase in automated coverage of payment flows' }
+  - { value: '40%+', label: 'less API regression effort' }
+---
+
+## The context
+
+A payments network was launching a **digital wallet** on top of its existing card and card-less payment rails, alongside blockchain-backed transaction flows. In payments, a bug isn't a cosmetic issue. It's a wrong balance, a duplicated debit or a transfer stuck in limbo. The UI can say "Successful" while the ledger disagrees.
+
+My job was to make sure the wallet shipped safely and to make the wider payment suite something the team could trust on every pull request.
+
+## What could go wrong
+
+Before writing a single test, I mapped the risks the wallet introduced:
+
+- **Balances drifting** from the transactions that should explain them
+- **Failed transfers** that debit but never credit, or never reverse
+- **Duplicate submissions**: double taps, client retries, network replays
+- **Timeouts and retries** leaving a transaction in an ambiguous state
+- **Transaction history and status updates** that don't match what actually happened
+
+## How I tested it
+
+I tested the wallet end to end across every one of those paths: successful and failed transfers, balance updates, history, status transitions, retries, timeouts and duplicate submissions. For each case I checked the outcome **below the interface**:
+
+- **Database:** SQL checks that balances, ledger entries and transaction states agreed after every operation
+- **Service logs:** tailing and reading logs in Kubernetes to confirm what each service actually did
+- **API responses:** validating response bodies and transaction status directly, beyond what the UI showed
+
+> The screen tells you what the system *wants* you to believe. The data tells you what actually happened.
+
+### Making failure happen on demand
+
+Some of the most important behaviours only appear when something breaks. Rather than waiting for them, I created those conditions myself. I edited deployments, statefulsets and configuration, and scaled services down and back up, to watch how the system behaved during failure and recovery: what happened to in-flight transactions, whether retries were safe, and whether the system came back consistent.
+
+### Performance under load
+
+With JMeter I pushed high volumes of transactions and reversals through the payment services, then validated response bodies **and** post-transaction data integrity after each successful transaction or reversal. Fast isn't enough if the numbers are wrong.
+
+### Contracts vs. reality
+
+Before release, I compared the documented API contracts against live behaviour on the card-less and blockchain flows and closed the gaps between what the spec said and what the services did.
+
+## Automation that the team could maintain
+
+- Automated **card and card-less payment flows with Rest Assured**, organised by institution and transaction journey so a failure points straight at the flow that broke
+- Extended the suites to scenarios that had **never been covered**, including previously manual-only journeys
+- Restructured the suite around **shift-left** principles, added **ESLint as a code-quality gate**, and configured CI/CD to run on **every pull request** (Git + Bitbucket)
+
+Coverage was measured as the proportion of critical journeys and API endpoints under automation before and after: an increase of **about 60%**. API regression effort dropped by **over 40%**.
+
+## AI-assisted, human-verified
+
+I used AI tools to analyse requirements, generate and run UI and API tests, investigate failures, collect evidence, maintain Playwright automation and prepare release reports, and I **checked every AI-generated artifact before it was used**. AI speeds the work up. It doesn't get the final say.
+
+{/* TODO (Deborah): a specific defect you caught below the UI (e.g. a balance/ledger mismatch or a duplicate debit) would make this page much stronger. */}
+
+## Results
+
+- The wallet shipped with **zero critical post-release defects**
+- **~60%** more automated coverage across payment flows
+- **40%+** less API regression effort
+- A suite that runs on every PR, with a lint gate keeping it maintainable

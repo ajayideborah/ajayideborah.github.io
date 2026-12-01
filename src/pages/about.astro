@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+import { experience, skills } from '../data';
+---
+
+<Base title="About" description="Experience, skills and background of Deborah Miracle Ajayi, QA Engineer.">
+  <section class="section page-head">
+    <div class="wrap narrow">
+      <p class="eyebrow">About</p>
+      <h1>Quality is a habit, not a phase.</h1>
+      <p class="lede">
+        I've spent 5+ years testing products where small mistakes are expensive: wallets and interbank payments,
+        legal case management, payroll. I test web, mobile and APIs, manually and with automation.
+      </p>
+      <p>
+        What sets my work apart is that I don't stop at the interface. When a transfer says "successful", I check the
+        ledger. When a test fails, I read the service logs in the cluster. When a scenario is hard to reproduce, I scale
+        a service down and create it. Then I write it up so a developer can fix it without asking me anything.
+      </p>
+      <p>
+        I use AI tools across my workflow, for test generation, failure analysis, evidence collection and release
+        reports, and I review everything they produce before it's used.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <ol class="timeline">
+        {experience.map((e) => (
+          <li>
+            <p class="t-period">{e.period}</p>
+            <div>
+              <h3>{e.role}</h3>
+              <p class="t-org">{e.org}</p>
+              <ul>
+                {e.points.map((p) => <li>{p}</li>)}
+              </ul>
+              {e.link && <a href={e.link} class="t-link">Read the case study →</a>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Skills &amp; tools</h2>
+      <div class="skills">
+        {skills.map((s) => (
+          <div>
+            <h3>{s.group}</h3>
+            <ul class="chips">
+              {s.items.map((i) => <li>{i}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="wrap edu">
+      <div>
+        <h2>Education &amp; training</h2>
+        <ul class="plain">
+          <li><strong>B.Sc. Ed., Political Science</strong>, Ignatius Ajuru University (2018 – 2022)</li>
+          <li><strong>National Youth Service Corps (NYSC)</strong>, completed</li>
+          <li><strong>Quality Assurance Engineering (Manual &amp; Automated Testing)</strong>, Quales Consulting</li>
+          <li><strong>Test Automation</strong>, Udemy</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Domains</h2>
+        <ul class="chips">
+          {['Fintech & payments', 'Card & card-less transactions', 'Interbank processing', 'Blockchain', 'Remittances', 'Legal', 'HR', 'E-commerce', 'E-learning'].map((d) => <li>{d}</li>)}
+        </ul>
+        <p class="cv-line"><a class="btn" href={site.cv} download>Download full CV (PDF)</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .timeline { list-style: none; margin: 2rem 0 0; padding: 0; }
+  .timeline > li {
+    display: grid; grid-template-columns: 11rem 1fr; gap: 1.5rem;
+    padding: 1.8rem 0; border-top: 1px solid var(--line);
+  }
+  .t-period { margin: 0; font-weight: 600; color: var(--ink-3); font-size: 0.95rem; padding-top: 0.2rem; }
+  .timeline h3 { margin-bottom: 0.2rem; }
+  .t-org { color: var(--sage); font-weight: 600; margin-bottom: 0.7rem; }
+  .timeline ul { margin: 0 0 0.8rem; padding-left: 1.1rem; color: var(--ink-2); }
+  .timeline ul li { margin-bottom: 0.3rem; }
+  .timeline ul li::marker { color: var(--accent); }
+  .t-link { font-weight: 600; text-decoration: none; }
+  @media (max-width: 40rem) { .timeline > li { grid-template-columns: 1fr; gap: 0.4rem; } }
+
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 2rem 2.5rem; margin-top: 1.5rem; }
+  .skills h3 { font-family: var(--sans); font-size: 1rem; font-weight: 700; margin-bottom: 0.8rem; }
+
+  .edu { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  @media (max-width: 52rem) { .edu { grid-template-columns: 1fr; } }
+  .plain { list-style: none; padding: 0; margin: 0; }
+  .plain li { padding: 0.7rem 0; border-bottom: 1px solid var(--line); color: var(--ink-2); }
+  .plain strong { color: var(--ink); }
+  .cv-line { margin-top: 2rem; }
+</style>

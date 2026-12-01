@@ -1,0 +1,46 @@
+---
+title: Shift-left QA for a legal workflow platform
+client: Legal workflow platform · Nerd Bug
+role: QA Engineer (Contract)
+period: Nov 2025 – Feb 2026
+order: 3
+summary: Catching critical issues in case management, calendar and document drafting before production, with a Playwright smoke and sanity suite running on every push.
+stack: [Playwright, JavaScript, GitHub Actions, Jira, Git, GitHub]
+metrics:
+  - { value: '85%', label: 'defect resolution rate (Jira Kanban closure)' }
+  - { value: 'Every push', label: 'automated smoke & sanity runs in CI' }
+---
+
+## The context
+
+A legal workflow platform helps law firms run their practice: managing cases, scheduling hearings and deadlines, drafting documents, researching law, and controlling who can see what. For lawyers, a missed calendar entry or a document leaking to the wrong role is a serious problem.
+
+## Shifting quality left
+
+Rather than finding problems at the end of a sprint, I tested features as they were built, focusing on the modules where defects would hurt most:
+
+- **Case Management**
+- **Calendar**
+- **Document Drafting**
+
+That surfaced critical issues **before they reached production** and raised the defect resolution rate to **85%**, measured by Jira Kanban closure metrics.
+
+## Visibility every sprint
+
+I reported test coverage across the **User Permissions** and **Legal Research** modules every sprint, giving the product team a clear picture of quality *before* release rather than after, and reducing post-release defects.
+
+## Bug reports developers can act on
+
+For UI/UX regressions I produced detailed QA reports with **reproducible steps, severity rankings and recommendations**, consolidated in Jira. Developers could pick up an issue and fix it without coming back to ask questions, which shortened turnaround.
+
+## Automation in the pipeline
+
+I automated the platform's core features with **Playwright (JavaScript)** and integrated the suite into a **CI/CD pipeline running smoke and sanity tests on every push**, with the codebase managed in Git and GitHub. I also worked with developers on unit and integration testing within the pipelines, enforcing quality gates and taking part in code reviews.
+
+{/* TODO (Deborah): a sentence on how the suite is structured (page objects, fixtures, tags for smoke/sanity) would help here. */}
+
+## Results
+
+- **85%** defect resolution rate
+- Critical issues in Case Management, Calendar and Document Drafting caught pre-production
+- Smoke and sanity suite running automatically on every push

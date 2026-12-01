@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Mentoring" description="How Deborah mentors QA interns and teaches trainee QA engineers automation, API testing and AI-assisted testing.">
+  <section class="section page-head">
+    <div class="wrap narrow">
+      <p class="eyebrow">Mentoring &amp; teaching</p>
+      <h1>Helping new QA engineers get job-ready.</h1>
+      <p class="lede">
+        From September to November 2026 I mentored QA interns and taught a cohort of trainee QA engineers at
+        Quales Consulting, taking them from first principles to automation running in CI.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap stats" aria-label="Programme outcomes">
+    <div class="card stat"><span>3</span>interns mentored on a live fintech product</div>
+    <div class="card stat"><span>8</span>trainee engineers taught in Cohort 22B</div>
+    <div class="card stat"><span>3 / 3</span>interns now on live client projects</div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two-col">
+      <article>
+        <h2>The internship</h2>
+        <p>
+          Three interns worked on a live fintech web application with a REST API and real-time updates. I planned the
+          internship deliverables, set entry and exit criteria, and reported progress to the programme lead.
+        </p>
+        <ul>
+          <li><strong>Full lifecycle:</strong> test strategy, test case design traced to product requirements, execution, exploratory testing and defect reporting in Jira</li>
+          <li><strong>API track:</strong> Postman and Newman, covering request chaining, negative and validation tests, test data management and assertion design</li>
+          <li><strong>Automation track:</strong> a Playwright framework in JavaScript with page objects, fixtures, environment config and linting, plus Git branching, PR reviews and CI in GitHub Actions</li>
+          <li><strong>Feedback:</strong> I reviewed their work at every stage with structured written feedback and scoring</li>
+        </ul>
+      </article>
+      <article>
+        <h2>The cohort</h2>
+        <p>
+          I taught 8 trainee QA engineers in Cohort 22B and built all the course materials, exercises, assignments and
+          timed assessments myself.
+        </p>
+        <ol class="syllabus">
+          <li>JavaScript from scratch</li>
+          <li>API testing with Postman</li>
+          <li>UI automation with Playwright</li>
+          <li>Git &amp; collaboration</li>
+          <li>CI/CD with GitHub Actions</li>
+          <li>AI in testing, including agentic AI</li>
+        </ol>
+        <p>The full cohort finished internship-ready.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="wrap narrow">
+      <h2>Why it matters for your team</h2>
+      <p class="lede">
+        Teaching forces clarity. If I can explain why a test exists, what it protects and how to debug it to someone
+        on their first week, I can do the same for the developers and QAs I work alongside, and I'm comfortable
+        raising the testing bar of a whole team, not just my own work.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
+  .stat { padding: 1.5rem; color: var(--ink-2); font-size: 0.98rem; }
+  .stat span { display: block; font: 600 2.4rem/1 var(--serif); color: var(--accent); margin-bottom: 0.5rem; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  @media (max-width: 52rem) { .two-col { grid-template-columns: 1fr; } }
+  .two-col ul { padding-left: 1.1rem; color: var(--ink-2); }
+  .two-col li { margin-bottom: 0.6rem; }
+  .two-col li::marker { color: var(--accent); }
+  .two-col strong { color: var(--ink); }
+  .syllabus { counter-reset: s; list-style: none; padding: 0; margin: 1.2rem 0; }
+  .syllabus li {
+    counter-increment: s; display: flex; align-items: center; gap: 0.9rem;
+    padding: 0.7rem 0; border-bottom: 1px solid var(--line); color: var(--ink); margin: 0;
+  }
+  .syllabus li::before {
+    content: counter(s); width: 1.9rem; height: 1.9rem; border-radius: 50%; flex: none;
+    display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-ink);
+    font-weight: 700; font-size: 0.85rem;
+  }
+</style>

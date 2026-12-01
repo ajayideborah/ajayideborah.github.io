@@ -1,0 +1,48 @@
+---
+import { site } from '../site';
+---
+
+<figure class="portrait">
+  {site.photo ? (
+    <img src={site.photo} alt={`Portrait of ${site.name}`} width="420" height="420" loading="eager" />
+  ) : (
+    <div class="placeholder" role="img" aria-label={`${site.name}, monogram`}>
+      <span>DA</span>
+    </div>
+  )}
+  <figcaption>
+    <span class="dot" aria-hidden="true"></span>
+    Open to QA &amp; SDET roles
+  </figcaption>
+</figure>
+
+<style>
+  .portrait { margin: 0; position: relative; justify-self: center; width: min(100%, 22rem); }
+  .portrait::before {
+    content: ''; position: absolute; inset: 8% -6% -6% 8%;
+    border-radius: 46% 54% 42% 58% / 52% 44% 56% 48%;
+    background: var(--accent-soft);
+    z-index: 0;
+  }
+  img, .placeholder {
+    position: relative; z-index: 1;
+    width: 100%; aspect-ratio: 1; object-fit: cover;
+    border-radius: 42% 58% 50% 50% / 50% 46% 54% 50%;
+    border: 6px solid var(--card);
+    box-shadow: var(--shadow);
+  }
+  .placeholder {
+    display: grid; place-items: center;
+    background: linear-gradient(150deg, #d9805e, var(--accent) 55%, #8f3c21);
+    color: #fff; font: 500 clamp(3rem, 12vw, 5rem)/1 var(--serif);
+  }
+  figcaption {
+    position: absolute; z-index: 2; left: -0.5rem; bottom: 1.2rem;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--card); border: 1px solid var(--line);
+    padding: 0.5rem 0.9rem; border-radius: 999px; box-shadow: var(--shadow);
+    font-size: 0.88rem; font-weight: 600;
+  }
+  @media (max-width: 52rem) { figcaption { font-size: 0.78rem; padding: 0.4rem 0.7rem; bottom: 0.4rem; white-space: nowrap; } }
+  .dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: #4f8a4a; box-shadow: 0 0 0 3px #d7ead2; }
+</style>

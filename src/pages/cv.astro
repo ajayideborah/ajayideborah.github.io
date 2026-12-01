@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+---
+
+<Base title="CV" description="Download the CV of Deborah Miracle Ajayi, QA Engineer.">
+  <section class="section">
+    <div class="wrap narrow">
+      <p class="eyebrow">CV</p>
+      <h1>My CV</h1>
+      <p class="lede">The full version, with every role, tool and project. One PDF, two pages.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href={site.cv} download>Download PDF</a>
+        <a class="btn" href={site.cv} target="_blank" rel="noopener">Open in browser</a>
+      </div>
+    </div>
+  </section>
+  <section class="wrap viewer-wrap">
+    <object class="card viewer" data={site.cv} type="application/pdf" aria-label="CV preview">
+      <p class="fallback">Your browser can't preview PDFs here. <a href={site.cv} download>Download the CV</a> instead.</p>
+    </object>
+  </section>
+</Base>
+
+<style>
+  .viewer-wrap { padding-bottom: 5rem; }
+  .viewer { width: 100%; height: min(90vh, 72rem); overflow: hidden; display: block; }
+  .fallback { padding: 2rem; }
+</style>
