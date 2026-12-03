@@ -35,4 +35,4 @@ To use an already-installed Chrome instead of Playwright's download: `CHROME_PAT
 - **Experience, skills, other projects:** `src/data.ts`
 - **CV:** replace `public/Ajayi_Deborah_Miracle_QA_Engineer_CV.pdf`
 
-Client names are anonymised on purpose; `tests/pages.ts` lists names that must never appear.
+Client names other than Zone are anonymised on purpose; `tests/pages.ts` lists names that must never appear.

@@ -36,7 +36,7 @@ test('header nav marks the current page', async ({ page }) => {
 
 test('case study nav: home card → case study → next case study', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: /digital wallet/i }).click();
+  await page.getByRole('link', { name: /ZonePay/ }).click();
   await expect(page).toHaveURL(/\/work\/payments-wallet\/?$/);
   await expect(page.getByLabel('Results at a glance')).toContainText('0');
   await page.getByRole('link', { name: /next case study/i }).click();

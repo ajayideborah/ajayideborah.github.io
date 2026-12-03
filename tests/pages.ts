@@ -3,7 +3,7 @@
 export const pages = [
   { path: '/', h1: /bugs that hide/i },
   { path: '/work', h1: /projects & case studies/i },
-  { path: '/work/payments-wallet', h1: /digital wallet/i },
+  { path: '/work/payments-wallet', h1: /ZonePay/ },
   { path: '/work/cardless-banking-e2e', h1: /banking platform/i },
   { path: '/work/legal-workflow-platform', h1: /legal workflow/i },
   { path: '/about', h1: /quality is a habit/i },
@@ -12,4 +12,5 @@ export const pages = [
 ] as const;
 
 // Real client names must never appear on the public site.
-export const forbiddenClientNames = ['Zone', 'ZonePay', 'Zone-Pay', 'Firmly', 'Cleon', 'CSL', 'Homemade'];
+// Zone is named with permission; these clients stay anonymous.
+export const forbiddenClientNames = ['Firmly', 'Cleon', 'CSL', 'Homemade'];

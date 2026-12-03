@@ -1,24 +1,26 @@
 ---
-title: Shipping a digital wallet with zero critical defects
-client: Payments network · via Quales Consulting
+title: 'ZonePay: wallet, payments, onboarding & settlement'
+client: Zone · via Quales Consulting
 role: QA Automation Engineer
 period: Dec 2024 – Oct 2026
 order: 1
-summary: End-to-end quality for a wallet and card/card-less payment flows, verified in the database, the service logs and the cluster, not just on screen.
-stack: [Rest Assured, Playwright, JMeter, Kubernetes, kubectl, Helm, SQL, Bitbucket Pipelines, ESLint]
+summary: End-to-end quality for the ZonePay Wallet, P2P payments, payment links, PTSP onboarding and flexible settlement, verified in the database, the service logs and the cluster, not just on screen.
+stack: [Playwright, Rest Assured, JMeter, Kubernetes, kubectl, Helm, SQL, Bitbucket Pipelines, ESLint]
 metrics:
-  - { value: '0', label: 'critical post-release defects on the wallet launch' }
+  - { value: '0', label: 'critical post-release defects on the ZonePay Wallet launch' }
   - { value: '~60%', label: 'increase in automated coverage of payment flows' }
   - { value: '40%+', label: 'less API regression effort' }
 ---
 
 ## The context
 
-A payments network was launching a **digital wallet** on top of its existing card and card-less payment rails, alongside blockchain-backed transaction flows. In payments, a bug isn't a cosmetic issue. It's a wrong balance, a duplicated debit or a transfer stuck in limbo. The UI can say "Successful" while the ledger disagrees.
+Zone runs a payments network in Nigeria. Its ZonePay products let customers and merchants pay without a card: through a **digital wallet**, **person-to-person (P2P) transfers**, **payment links** and merchant terminals, with blockchain-backed transaction flows underneath. In payments, a bug isn't cosmetic. It's a wrong balance, a duplicated debit or a transfer stuck in limbo. The UI can say "Successful" while the ledger disagrees.
 
-My job was to make sure the wallet shipped safely and to make the wider payment suite something the team could trust on every pull request.
+I worked across the ZonePay product line for almost two years: automating new features, owning some areas end to end, and testing the rest as part of the QA team.
 
-## What could go wrong
+## The ZonePay Wallet
+
+### What could go wrong
 
 Before writing a single test, I mapped the risks the wallet introduced:
 
@@ -28,7 +30,7 @@ Before writing a single test, I mapped the risks the wallet introduced:
 - **Timeouts and retries** leaving a transaction in an ambiguous state
 - **Transaction history and status updates** that don't match what actually happened
 
-## How I tested it
+### How I tested it
 
 I tested the wallet end to end across every one of those paths: successful and failed transfers, balance updates, history, status transitions, retries, timeouts and duplicate submissions. For each case I checked the outcome **below the interface**:
 
@@ -38,15 +40,31 @@ I tested the wallet end to end across every one of those paths: successful and f
 
 > The screen tells you what the system *wants* you to believe. The data tells you what actually happened.
 
-### Making failure happen on demand
+## P2P transfers
+
+I automated person-to-person payments end to end: validating the recipient account, resolving payment tokens, inquiring on links, running the full transaction flow, and checking the blockchain transaction record afterwards. I also covered individual account creation, so each test could set up its own clean data instead of depending on shared accounts.
+
+## Payment links
+
+I automated payment link generation and sharing for the **ZonePay Wallet**: creating a link, sharing it, and paying through it. That included account type selection and account validation on both the API and the front end, so invalid or mismatched accounts were rejected before any money could move.
+
+## PTSP self-onboarding
+
+I automated the self-onboarding journey for payment terminal service providers (PTSPs), from account validation through device setup to completing setup. After each onboarding, I checked the database directly to confirm the terminal was registered correctly, not just that the screen said it was.
+
+## Flexible settlement
+
+I was the **only tester on flexible settlement**. I built tests for creating and updating admin settlement configurations and verifying the full list of configs returned, and added a reusable database client to the suite so settlement outcomes could be checked against the source of truth.
+
+## Making failure happen on demand
 
 Some of the most important behaviours only appear when something breaks. Rather than waiting for them, I created those conditions myself. I edited deployments, statefulsets and configuration, and scaled services down and back up, to watch how the system behaved during failure and recovery: what happened to in-flight transactions, whether retries were safe, and whether the system came back consistent.
 
-### Performance under load
+## Performance under load
 
 With JMeter I pushed high volumes of transactions and reversals through the payment services, then validated response bodies **and** post-transaction data integrity after each successful transaction or reversal. Fast isn't enough if the numbers are wrong.
 
-### Contracts vs. reality
+## Contracts vs. reality
 
 Before release, I compared the documented API contracts against live behaviour on the card-less and blockchain flows and closed the gaps between what the spec said and what the services did.
 
@@ -58,15 +76,18 @@ Before release, I compared the documented API contracts against live behaviour o
 
 Coverage was measured as the proportion of critical journeys and API endpoints under automation before and after: an increase of **about 60%**. API regression effort dropped by **over 40%**.
 
+## Team work
+
+Alongside the areas I owned, I was one of the key testers, working with the rest of the QA team, on **disputes**, **reconciliation** and the ZonePay Wallet as a whole. I also tested updates to the ZonePay **PWA**, including **invoice creation**.
+
 ## AI-assisted, human-verified
 
 I used AI tools to analyse requirements, generate and run UI and API tests, investigate failures, collect evidence, maintain Playwright automation and prepare release reports, and I **checked every AI-generated artifact before it was used**. AI speeds the work up. It doesn't get the final say.
 
-{/* TODO (Deborah): a specific defect you caught below the UI (e.g. a balance/ledger mismatch or a duplicate debit) would make this page much stronger. */}
-
 ## Results
 
-- The wallet shipped with **zero critical post-release defects**
+- The ZonePay Wallet shipped with **zero critical post-release defects**
 - **~60%** more automated coverage across payment flows
 - **40%+** less API regression effort
+- Flexible settlement tested end to end by me alone
 - A suite that runs on every PR, with a lint gate keeping it maintainable

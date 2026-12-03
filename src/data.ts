@@ -1,4 +1,4 @@
-// Client names are deliberately anonymised. Employers are named; clients are described.
+// Client names are anonymised except Zone, which Deborah has approved naming.
 
 export const highlights = [
   { value: '5+', label: 'years testing fintech, legal, HR, e-commerce & e-learning products' },
@@ -42,10 +42,11 @@ export const experience = [
   },
   {
     role: 'QA Automation Engineer',
-    org: 'Payments network client, via Quales Consulting',
+    org: 'Zone, via Quales Consulting',
     period: 'Dec 2024 – Oct 2026',
     points: [
-      'Shipped a digital wallet with zero critical post-release defects.',
+      'Shipped the ZonePay Wallet with zero critical post-release defects.',
+      'Automated P2P transfers, wallet payment links and PTSP self-onboarding; sole tester on flexible settlement.',
       '~60% more automated coverage across payment flows; 40%+ less API regression effort.',
       'Debugged failures in Kubernetes and engineered failure/recovery scenarios on demand.',
     ],
