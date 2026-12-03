@@ -46,7 +46,8 @@ export const experience = [
     period: 'Dec 2024 – Oct 2026',
     points: [
       'Shipped the ZonePay Wallet with zero critical post-release defects.',
-      'Automated P2P transfers, wallet payment links and PTSP self-onboarding; sole tester on flexible settlement.',
+      'Automated P2P transfers, wallet payment links and PTSP self-onboarding; tested intrabank/interbank routes and partner-bank credit processors.',
+      'Sole tester on flexible settlement; verified settlement amounts for every participating bank.',
       '~60% more automated coverage across payment flows; 40%+ less API regression effort.',
       'Debugged failures in Kubernetes and engineered failure/recovery scenarios on demand.',
     ],

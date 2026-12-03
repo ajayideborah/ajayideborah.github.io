@@ -4,7 +4,7 @@ client: Zone · via Quales Consulting
 role: QA Automation Engineer
 period: Dec 2024 – Oct 2026
 order: 1
-summary: End-to-end quality for the ZonePay Wallet, P2P payments, payment links, PTSP onboarding and flexible settlement, verified in the database, the service logs and the cluster, not just on screen.
+summary: End-to-end quality for the ZonePay Wallet, P2P and interbank payments, bank credit processors, payment links, PTSP onboarding and settlement, verified in the database, the service logs and the cluster, not just on screen.
 stack: [Playwright, Rest Assured, JMeter, Kubernetes, kubectl, Helm, SQL, Bitbucket Pipelines, ESLint]
 metrics:
   - { value: '0', label: 'critical post-release defects on the ZonePay Wallet launch' }
@@ -44,6 +44,14 @@ I tested the wallet end to end across every one of those paths: successful and f
 
 I automated person-to-person payments end to end: validating the recipient account, resolving payment tokens, inquiring on links, running the full transaction flow, and checking the blockchain transaction record afterwards. I also covered individual account creation, so each test could set up its own clean data instead of depending on shared accounts.
 
+## Payments across institutions
+
+A ZonePay payment can take several routes, and each one moves and settles money differently. I tested them route by route: paying a merchant at the same institution (intrabank), paying a merchant at a different bank (interbank), and paying from another bank's app by scanning a QR deep link. For each route I checked that the payment completed, that the right accounts were debited and credited, and that the records agreed across every institution involved.
+
+## Bank credit processors
+
+Recording a payment on the network doesn't put naira in anyone's account. Each partner bank has a **credit processor**: the service that takes a confirmed payment and turns it into a real credit in the beneficiary's bank account. I tested the credit processors for **several partner banks**, checking that each confirmed payment reached the right account, for the right amount.
+
 ## Payment links
 
 I automated payment link generation and sharing for the **ZonePay Wallet**: creating a link, sharing it, and paying through it. That included account type selection and account validation on both the API and the front end, so invalid or mismatched accounts were rejected before any money could move.
@@ -52,9 +60,11 @@ I automated payment link generation and sharing for the **ZonePay Wallet**: crea
 
 I automated the self-onboarding journey for payment terminal service providers (PTSPs), from account validation through device setup to completing setup. After each onboarding, I checked the database directly to confirm the terminal was registered correctly, not just that the screen said it was.
 
-## Flexible settlement
+## Settlement
 
 I was the **only tester on flexible settlement**. I built tests for creating and updating admin settlement configurations and verifying the full list of configs returned, and added a reusable database client to the suite so settlement outcomes could be checked against the source of truth.
+
+I also verified the **settlement calculations** themselves: working out independently what each participating bank was owed for a settlement window, then confirming that every bank received exactly that amount.
 
 ## Making failure happen on demand
 
@@ -89,5 +99,5 @@ I used AI tools to analyse requirements, generate and run UI and API tests, inve
 - The ZonePay Wallet shipped with **zero critical post-release defects**
 - **~60%** more automated coverage across payment flows
 - **40%+** less API regression effort
-- Flexible settlement tested end to end by me alone
+- Flexible settlement tested end to end by me alone, with settlement amounts verified bank by bank
 - A suite that runs on every PR, with a lint gate keeping it maintainable
