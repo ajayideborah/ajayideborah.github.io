@@ -10,7 +10,7 @@ export const site = {
   github: 'https://github.com/ajayideborah',
   cv: '/Ajayi_Deborah_Miracle_QA_Engineer_CV.pdf',
   // Drop a photo at public/images/deborah.jpg and set this to '/images/deborah.jpg'.
-  photo: null as string | null,
+  photo: '/images/deborah.jpg' as string | null,
 };
 
 export const nav = [
