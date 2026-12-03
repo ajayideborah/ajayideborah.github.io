@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -26,11 +26,13 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
+      # Use the Chrome preinstalled on GitHub runners instead of downloading one.
       - name: Playwright + axe
         run: npm test
+        timeout-minutes: 8
         env:
           CI: true
+          CHROME_PATH: /usr/bin/google-chrome
       - name: Bundle site + test report
         if: ${{ !cancelled() }}
         run: |
@@ -50,7 +52,7 @@ jobs:
   deploy:
     needs: test
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       pages: write
       id-token: write
